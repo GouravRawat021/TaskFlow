@@ -1,0 +1,33 @@
+import jwt
+from pwdlib import PasswordHash
+from datetime import datetime,timezone,timedelta
+from app.core.config import get_settings
+
+settings = get_settings()
+
+signing = "HS256"
+
+password_Hasher = PasswordHash.recommended()
+
+def hash_password (password = str):
+    hash = password_Hasher.hash(password)
+    return hash
+
+def verify_password(hash,password):
+    verify = password_Hasher.verify(hash,password)
+    return verify
+
+def create_access_token(id = str):
+    time = datetime.now(timezone.utc)
+    payload = {
+        "sub" : id,
+        "type":"access",
+        "iat" : time,
+        "exp" : time + timedelta(settings.ACCESS_TOKEN_EXPIRE_MINUTE)
+    }
+    token_string = jwt.encode(payload,settings.SECRET_KEY, algorithm=signing)
+    return token_string
+
+def decode_token(token_string):
+    token = jwt.decode(token_string,settings.SECRET_KEY,algorithms=[signing])
+    return token
