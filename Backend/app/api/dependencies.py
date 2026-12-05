@@ -27,7 +27,7 @@ async def get_current_user (token : Annotated[str, Depends(oauth2_scheme)], db: 
         raise token_error
 
     User = await get_by_id(db, User_id)
-    if User.is_active == False | user.is_active == None :
+    if User.is_active == False or User.is_active == None :
         raise token_error
     return User
 
