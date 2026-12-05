@@ -9,12 +9,12 @@ signing = "HS256"
 
 password_Hasher = PasswordHash.recommended()
 
-def hash_password (password = str):
-    hash = password_Hasher.hash(password)
-    return hash
+def hash_password (password = str ):
+    hashed = password_Hasher.hash(password)
+    return hashed
 
-def verify_password(hash,password):
-    verify = password_Hasher.verify(hash,password)
+def verify_password(password,hashed):
+    verify = password_Hasher.verify(password,hashed)
     return verify
 
 def create_access_token(id = str):
