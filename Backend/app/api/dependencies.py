@@ -7,6 +7,9 @@ from app.core.security import decode_token
 from app.Database.sessions import get_db
 from app.models.user import user
 from app.repositories.user_repo import get_by_id
+from app.models.enum import Role,ROLE_RANK
+from app.models.workspace_member import WorkspaceMember
+from app.repositories import workspace_repo
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
 dbsession = Annotated[AsyncSession, Depends(get_db)] 
@@ -33,3 +36,17 @@ async def get_current_user (token : Annotated[str, Depends(oauth2_scheme)], db: 
 
 
 currentUser = Annotated[ user, Depends(get_current_user) ]
+
+
+def require_role(min_role):
+    async def checker(workspace_id:uuid.UUID,current_user:currentUser,db:dbsession):
+        membership = await workspace_repo.get_membership(db,workspace_id,current_user.id)
+        if membership == None:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail="workspace not found")
+
+        if ROLE_RANK[membership.role] < ROLE_RANK[min_role]:
+            raise HTTPException(status_code=status.HTTP_403_FORBIDDEN,detail="not enough permissions")
+
+        return membership
+
+    return checker

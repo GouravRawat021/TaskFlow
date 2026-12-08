@@ -5,3 +5,10 @@ class Role (str,Enum):
     ADMIN = "admin",
     VIEWER = "viewer",
     MEMBER = "member"
+
+ROLE_RANK = {
+    "viewer"  : 1,
+    "member"  : 2,
+    "admin"   : 3,
+    "owner"   : 4,
+}
