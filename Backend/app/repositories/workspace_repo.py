@@ -52,6 +52,20 @@ async def list_members(db,workspace_id):
         ))
     return result.all()
 
+async def get_member(db,workspace_id,user_id):
+    result = await db.execute(select(
+            WorkspaceMember.user_id,user.fullname,user.email,WorkspaceMember.role,WorkspaceMember.joined_at
+            ).join(
+                user,user.id == WorkspaceMember.user_id
+            ).where(
+                WorkspaceMember.workspace_id == workspace_id,
+                WorkspaceMember.user_id == user_id
+            ).order_by(
+                WorkspaceMember.joined_at
+            ))
+
+    return result.one_or_none()
+
 async def update_member_role(db,membership,role):
     membership.role = role
     await db.flush()
@@ -59,9 +73,9 @@ async def update_member_role(db,membership,role):
 
 async def remove_member(db,membership):
     await db.delete(membership)
-    db.flush()
+    await db.flush()
 
 async def delete_workspace(db,workspace):
     await db.delete(workspace)
-    db.flush()
+    await db.flush()
 
