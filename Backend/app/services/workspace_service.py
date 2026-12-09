@@ -88,3 +88,10 @@ async def remove_member(db,workspace_id,target_user_id):
 async def delete_workspace(db,workspace):
     await workspace_repo.delete_workspace(db,workspace)
 
+async def get_workspace(db,workspace_id):
+    workspace = await workspace_repo.get_workspace(db,workspace_id)
+    return workspace or None
+
+async def list_member(db,workspace_id):
+    members = await workspace_repo.list_members(db,workspace_id)
+    return members 

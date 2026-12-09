@@ -77,5 +77,5 @@ async def remove_member(db,membership):
 
 async def delete_workspace(db,workspace):
     await db.delete(workspace)
-    await db.flush()
+    await db.commit()
 

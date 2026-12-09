@@ -25,7 +25,7 @@ class WorkspaceRead(BaseModel):
 
 class WorkspaceWithRole(WorkspaceRead):
     role : Role
-    
+
     model_config = ConfigDict(from_attributes=True)
 
 class MemberRead(BaseModel):
