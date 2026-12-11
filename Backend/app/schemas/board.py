@@ -21,7 +21,7 @@ class BoardUpdate(BaseModel):
     name: str | None  = Field(default=None,max_length=100)
     description:str | None = Field(default=None,max_length=555)
 
-    model_config = ConfigDict(str_strip_whitespace=True)
+    model_config = ConfigDict(str_strip_whitespace=True,extra="forbid")
 
     @field_validator("name")
     @classmethod
