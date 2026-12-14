@@ -7,9 +7,9 @@ from app.models.board import Board
 class BoardNotFoundError(Exception):
     pass
 
-async def create_board(db,woorkspace_id:uuid.UUID,data:Board):
+async def create_board(db,workspace_id:uuid.UUID,data:Board):
     try:
-        board = await board_repo.create_board(db=db,workspace_id=woorkspace_id,name=data.name,description=data.description)
+        board = await board_repo.create_board(db=db,workspace_id=workspace_id,name=data.name,description=data.description)
     except IntegrityError:
         db.rollback()
         raise IntegrityError 
@@ -28,7 +28,7 @@ async def get_board(db,workspace_id,board_id):
     board = await board_repo.get_board(db,workspace_id,board_id)
 
     if board == None:
-        raise BoardNotFoundError
+        raise BoardNotFoundError 
 
     return board
 

@@ -56,7 +56,7 @@ class TaskFilters(BaseModel):
     offset : int = Field(default=0,ge=0)
 
 class TaskPage(BaseModel):
-    item : list[TaskRead]
+    items : list[TaskRead]
     total : int
     limit : int
     offset : int 

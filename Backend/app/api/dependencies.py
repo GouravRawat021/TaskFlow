@@ -11,6 +11,7 @@ from app.models.enum import Role,ROLE_RANK
 from app.models.workspace_member import WorkspaceMember
 from app.repositories import workspace_repo
 
+
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
 dbsession = Annotated[AsyncSession, Depends(get_db)] 
 
@@ -50,3 +51,8 @@ def require_role(min_role):
         return membership
 
     return checker
+
+admin_access = Annotated[WorkspaceMember, Depends(require_role(Role.ADMIN))]
+viewer_access = Annotated[WorkspaceMember, Depends(require_role(Role.VIEWER))]
+owner_access = Annotated[WorkspaceMember, Depends(require_role(Role.OWNER))]
+member_access = Annotated[WorkspaceMember, Depends(require_role(Role.MEMBER))]

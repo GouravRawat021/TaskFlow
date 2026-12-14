@@ -1,7 +1,7 @@
 import uuid
 from fastapi import APIRouter,Depends,status,HTTPException
 from typing import Annotated
-from app.api.dependencies import currentUser,dbsession,require_role
+from app.api.dependencies import currentUser,dbsession,require_role,member_access,viewer_access,owner_access,admin_access
 from app.models.enum import Role
 from app.models.workspace_member import WorkspaceMember
 from app.services import workspace_service
@@ -9,9 +9,6 @@ from app.schemas.workspace import WorkspaceCreate,WorkspaceRead,WorkspaceWithRol
 
 router = APIRouter(prefix="/workspaces",tags=["workspaces"])
 
-admin_access = Annotated[WorkspaceMember, Depends(require_role(Role.ADMIN))]
-viewer_access = Annotated[WorkspaceMember, Depends(require_role(Role.VIEWER))]
-owner_access = Annotated[WorkspaceMember, Depends(require_role(Role.OWNER))]
 
 @router.post("",status_code=status.HTTP_201_CREATED,response_model=WorkspaceRead)
 async def register_workspace(data:WorkspaceCreate,current_user:currentUser,db:dbsession):
