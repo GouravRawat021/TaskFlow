@@ -8,7 +8,7 @@ async def get_by_email(db,email):
     result = await db.execute(select(user).where(user.email == email))
     return result.scalar_one_or_none()
 
-async def get_by_id(db, user_id):
+async def get_by_id(db, user_id) -> user | None:
     return await db.get(user,user_id)
 
 

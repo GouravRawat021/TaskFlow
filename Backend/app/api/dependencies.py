@@ -28,10 +28,10 @@ async def get_current_user (token : Annotated[str, Depends(oauth2_scheme)], db: 
     try:
         User_id = uuid.UUID(payload.get("sub",""))
     except ValueError:
-        raise token_error
+        raise token_error from None
 
-    User = await get_by_id(db, User_id)
-    if User.is_active == False or User.is_active == None :
+    User = await get_by_id(db, user_id= User_id)
+    if User is None or not User.is_active  :
         raise token_error
     return User
 
@@ -42,7 +42,7 @@ currentUser = Annotated[ user, Depends(get_current_user) ]
 def require_role(min_role):
     async def checker(workspace_id:uuid.UUID,current_user:currentUser,db:dbsession):
         membership = await workspace_repo.get_membership(db,workspace_id,current_user.id)
-        if membership == None:
+        if membership is None:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail="workspace not found")
 
         if ROLE_RANK[membership.role] < ROLE_RANK[min_role]:

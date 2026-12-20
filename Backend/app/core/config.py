@@ -8,7 +8,7 @@ class setting(BaseSettings):
     SECRET_KEY : str
     ACCESS_TOKEN_EXPIRE_MINUTE : int = 15
     REFRESH_TOKEN_EXPIRE_DAYS : int = 7
-    CORS_ORIGIN : str = "http//localhost:3000"
+    CORS_ORIGINS : str = "http//localhost:3000"
 
 
     model_config = SettingsConfigDict(env_file= ".env",extra="ignore")
