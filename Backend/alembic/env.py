@@ -1,7 +1,7 @@
 import asyncio
 from logging.config import fileConfig
 from app.core.config import get_settings
-from app.Database.base import base
+from app.db.base import base
 import app.models #noqa: F401
 
 from sqlalchemy import pool

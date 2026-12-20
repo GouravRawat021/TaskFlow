@@ -2,7 +2,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 from functools import lru_cache
 from pydantic import Field
 
-class setting(BaseSettings):
+class Settings(BaseSettings):
     ENVIRONMENT : str = "development"
     DATABASE_URL : str 
     SECRET_KEY : str
@@ -14,5 +14,5 @@ class setting(BaseSettings):
     model_config = SettingsConfigDict(env_file= ".env",extra="ignore")
 
 @lru_cache
-def get_settings() -> setting:
-    return setting ()
+def get_settings() -> Settings:
+    return Settings ()

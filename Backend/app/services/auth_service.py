@@ -1,7 +1,7 @@
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.security import hash_password,verify_password
-from app.models.user import user
+from app.models.user import User
 from app.schemas.user import UserCreate
 from app.repositories.user_repo import *
 
@@ -13,7 +13,7 @@ class EmailAlreadyRegisteredError(Exception):
 class InvalidCredentialsError(Exception):
     pass
 
-async def register_user(db: AsyncSession, data : UserCreate ) -> user:
+async def register_user(db: AsyncSession, data : UserCreate ) -> User:
     email = data.email.lower()
     if await get_by_email(db,email=email):
         raise EmailAlreadyRegisteredError
@@ -28,7 +28,7 @@ async def register_user(db: AsyncSession, data : UserCreate ) -> user:
     return user
 
 
-async def authenticate(db, email, password) -> user:
+async def authenticate(db, email, password) -> User:
     user = await get_by_email(db,email.lower())
     if user is None:
         verify_password(password = password,hashed=hash)

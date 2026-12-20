@@ -3,8 +3,8 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.models.workspace import Workspace
 from app.models.workspace_member import WorkspaceMember
-from app.models.user import user
-from app.models.enum import Role
+from app.models.user import User
+from app.models.enums import Role
 
 
 async def create_workspace(db,*,name,owner_id):
@@ -42,9 +42,9 @@ async def list_workspaces_for_user(db,user_id):
 
 async def list_members(db,workspace_id):
     result = await db.execute(select(
-        WorkspaceMember.user_id,user.fullname,user.email,WorkspaceMember.role,WorkspaceMember.joined_at
+        WorkspaceMember.user_id,User.fullname,User.email,WorkspaceMember.role,WorkspaceMember.joined_at
         ).join(
-            user,user.id == WorkspaceMember.user_id
+            User,User.id == WorkspaceMember.user_id
         ).where(
             WorkspaceMember.workspace_id == workspace_id
         ).order_by(
@@ -54,9 +54,9 @@ async def list_members(db,workspace_id):
 
 async def get_member(db,workspace_id,user_id):
     result = await db.execute(select(
-            WorkspaceMember.user_id,user.fullname,user.email,WorkspaceMember.role,WorkspaceMember.joined_at
+            WorkspaceMember.user_id,User.fullname,User.email,WorkspaceMember.role,WorkspaceMember.joined_at
             ).join(
-                user,user.id == WorkspaceMember.user_id
+                User,User.id == WorkspaceMember.user_id
             ).where(
                 WorkspaceMember.workspace_id == workspace_id,
                 WorkspaceMember.user_id == user_id

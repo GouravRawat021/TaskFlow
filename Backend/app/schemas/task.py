@@ -1,7 +1,7 @@
 import uuid
 from pydantic import BaseModel, EmailStr,ConfigDict,Field,field_validator
 from datetime import datetime,date
-from app.models.enum import TaskStatus,TaskPriority
+from app.models.enums import TaskStatus,TaskPriority
 
 class TaskCreate(BaseModel):
     title : str = Field(min_length=1,max_length=255)

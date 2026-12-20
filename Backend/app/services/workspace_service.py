@@ -1,9 +1,9 @@
 import uuid
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
-from app.models.enum import Role
+from app.models.enums import Role
 from app.models.workspace import Workspace
-from app.models.user import user
+from app.models.user import User
 from app.schemas.workspace import WorkspaceRead,MemberAdd,MemberRoleUpdate
 from app.repositories import user_repo,workspace_repo
 

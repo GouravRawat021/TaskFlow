@@ -2,7 +2,7 @@ import uuid
 from sqlalchemy import select,func
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.models.task import Task
-from app.models.enum import TaskPriority,TaskStatus
+from app.models.enums import TaskPriority,TaskStatus
 
 async def create_task(db,*,board_id,created_by,title,description,status,priority,assignee_id,due_date,position):
     task = Task(board_id=board_id,created_by=created_by,title=title,description=description,status=status,priority=priority,assignee_id=assignee_id,due_date=due_date,position=position)

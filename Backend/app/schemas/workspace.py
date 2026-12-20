@@ -1,7 +1,7 @@
 import uuid
 from datetime import datetime
 from pydantic import BaseModel,ConfigDict,Field,EmailStr
-from app.models.enum import Role
+from app.models.enums import Role
 
 class WorkspaceCreate (BaseModel):
     name : str = Field(min_length=1,max_length=100)

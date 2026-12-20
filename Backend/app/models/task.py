@@ -1,9 +1,9 @@
 import uuid
-from app.Database.base import base
+from app.db.base import base
 from sqlalchemy.orm import Mapped,mapped_column
 from datetime import datetime,date
 from sqlalchemy import String,ForeignKey,DateTime,func,Text,Enum,Date,Index
-from app.models.enum import TaskPriority,TaskStatus
+from app.models.enums import TaskPriority,TaskStatus
 
 class Task (base):
     __tablename__ = "tasks"

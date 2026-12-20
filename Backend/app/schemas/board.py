@@ -1,6 +1,6 @@
 import uuid
 from pydantic import BaseModel, EmailStr,ConfigDict,Field,field_validator
-from datetime import datetime\
+from datetime import datetime
 
 class BoardCreate(BaseModel):
     name : str = Field(min_length=1,max_length=100)    

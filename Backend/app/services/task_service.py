@@ -2,7 +2,7 @@ import uuid
 from sqlalchemy.exc import IntegrityError
 from app.repositories import task_repo
 from app.models.task import Task
-from app.api.dependencies import currentUser
+from app.api.dependencies import CurrentUser
 from app.repositories import board_repo,workspace_repo
 from app.schemas.task import TaskRead,TaskCreate,TaskUpdate
 
@@ -23,7 +23,7 @@ async def _get_board(db,workspace_id,board_id):
 
     return board
 
-async def create_task(db,workspace_id,board_id,current_user:currentUser, data:Task):
+async def create_task(db,workspace_id,board_id,current_user:CurrentUser, data:Task):
     board = await _get_board(db,workspace_id,board_id)
     if data.assignee_id is not None:
         membership = await workspace_repo.get_membership(db,workspace_id,data.assignee_id)

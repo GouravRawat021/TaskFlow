@@ -2,8 +2,8 @@ import uuid
 from datetime import datetime
 from sqlalchemy import func,DateTime,String,Enum,ForeignKey
 from sqlalchemy.orm import Mapped,mapped_column
-from app.Database.base import base
-from app.models.enum import Role
+from app.db.base import base
+from app.models.enums import Role
 
 class WorkspaceMember(base):
     __tablename__ = "workspace_members"

@@ -1,5 +1,5 @@
 import uuid
-from app.Database.base import base
+from app.db.base import base
 from sqlalchemy.orm import Mapped,mapped_column
 from datetime import datetime
 from sqlalchemy import String,ForeignKey,DateTime,func

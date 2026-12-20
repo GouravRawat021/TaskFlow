@@ -4,18 +4,18 @@ from fastapi import HTTPException,Depends,status
 from fastapi.security import OAuth2PasswordBearer
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.security import decode_token
-from app.Database.sessions import get_db
-from app.models.user import user
+from app.db.sessions import get_db
+from app.models.user import User
 from app.repositories.user_repo import get_by_id
-from app.models.enum import Role,ROLE_RANK
+from app.models.enums import Role,ROLE_RANK
 from app.models.workspace_member import WorkspaceMember
 from app.repositories import workspace_repo
 
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
-dbsession = Annotated[AsyncSession, Depends(get_db)] 
+DbSession = Annotated[AsyncSession, Depends(get_db)] 
 
-async def get_current_user (token : Annotated[str, Depends(oauth2_scheme)], db: dbsession ) -> user:
+async def get_current_user (token : Annotated[str, Depends(oauth2_scheme)], db: DbSession ) -> User:
     
     token_error = HTTPException(status_code=401,detail="Could not validate credentials",headers={"WWW-Authenticate": "Bearer"})
 
@@ -36,11 +36,11 @@ async def get_current_user (token : Annotated[str, Depends(oauth2_scheme)], db: 
     return User
 
 
-currentUser = Annotated[ user, Depends(get_current_user) ]
+CurrentUser = Annotated[ User, Depends(get_current_user) ]
 
 
 def require_role(min_role):
-    async def checker(workspace_id:uuid.UUID,current_user:currentUser,db:dbsession):
+    async def checker(workspace_id:uuid.UUID,current_user:CurrentUser,db:DbSession):
         membership = await workspace_repo.get_membership(db,workspace_id,current_user.id)
         if membership is None:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail="workspace not found")

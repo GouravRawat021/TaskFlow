@@ -1,10 +1,10 @@
 from fastapi import APIRouter
-from app.api.dependencies import currentUser
+from app.api.dependencies import CurrentUser
 from app.schemas.user import UserRead
 
 router = APIRouter(prefix="/users",tags=["users"])
 
 @router.get("/me",response_model=UserRead)
-async def currentuser(current_user : currentUser):
+async def currentuser(current_user : CurrentUser):
     return current_user
 
