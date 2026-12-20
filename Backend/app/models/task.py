@@ -1,11 +1,11 @@
 import uuid
-from app.db.base import base
+from app.db.base import Base
 from sqlalchemy.orm import Mapped,mapped_column
 from datetime import datetime,date
 from sqlalchemy import String,ForeignKey,DateTime,func,Text,Enum,Date,Index
 from app.models.enums import TaskPriority,TaskStatus
 
-class Task (base):
+class Task (Base):
     __tablename__ = "tasks"
     __table_args__ = (
         Index("ix_tasks_board_status", "board_id", "status"),

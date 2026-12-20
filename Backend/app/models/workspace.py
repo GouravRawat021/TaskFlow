@@ -2,9 +2,9 @@ import uuid
 from datetime import datetime
 from sqlalchemy import func,DateTime,String,ForeignKey
 from sqlalchemy.orm import Mapped,mapped_column
-from app.db.base import base
+from app.db.base import Base
 
-class Workspace(base):
+class Workspace(Base):
     __tablename__ = "workspaces"
     id : Mapped[uuid.UUID] = mapped_column(primary_key=True,default=uuid.uuid4)
     name : Mapped[str] = mapped_column(String(100))

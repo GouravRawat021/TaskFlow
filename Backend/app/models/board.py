@@ -1,11 +1,11 @@
 import uuid
-from app.db.base import base
+from app.db.base import Base
 from sqlalchemy.orm import Mapped,mapped_column
 from datetime import datetime
 from sqlalchemy import String,ForeignKey,DateTime,func
 
 
-class Board(base):
+class Board(Base):
     __tablename__ = "boards"
     id : Mapped[uuid.UUID] = mapped_column(primary_key=True,default=uuid.uuid4)
     name : Mapped[str] = mapped_column(String(100))
