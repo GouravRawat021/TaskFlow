@@ -1,7 +1,7 @@
 import asyncio
 from logging.config import fileConfig
 from app.core.config import get_settings
-from app.db.base import base
+from app.db.base import Base
 import app.models #noqa: F401
 
 from sqlalchemy import pool
@@ -24,7 +24,7 @@ if config.config_file_name is not None:
 # for 'autogenerate' support
 # from myapp import mymodel
 # target_metadata = mymodel.Base.metadata
-target_metadata = base.metadata
+target_metadata = Base.metadata
 
 # other values from the config, defined by the needs of env.py,
 # can be acquired:
