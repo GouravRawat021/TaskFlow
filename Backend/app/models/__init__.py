@@ -4,6 +4,7 @@ from app.models.workspace import Workspace
 from app.models.workspace_member import WorkspaceMember
 from app.models.board import Board
 from app.models.task import Task
+from app.models.refresh_token import RefreshToken 
 
 __all__ = [
     "User",
@@ -13,5 +14,6 @@ __all__ = [
     "Task",
     "Board",
     "TaskPriority",
-    "TaskStatus"
+    "TaskStatus",
+    "RefreshToken"
 ]

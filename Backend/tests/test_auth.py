@@ -111,6 +111,8 @@ async def test_login_returns_a_bearer_token(client, make_user):
     body = r.json()
     assert body["token_type"] == "bearer"
     assert body["access_token"].count(".") == 2
+    assert body["refresh_token"] != body["access_token"]
+    assert body["refresh_token"] != body["access_token"]
 
 
 async def test_login_token_opens_users_me(client, make_user):

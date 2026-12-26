@@ -6,6 +6,8 @@ EXPECTED_PATHS = [
     "/health",
     "/auth/register",
     "/auth/login",
+    "/auth/refresh",
+    "/auth/logout",
     "/users/me",
     "/workspaces",
     "/workspaces/{workspace_id}",
